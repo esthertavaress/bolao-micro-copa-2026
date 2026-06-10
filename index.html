@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolão Copa do Mundo 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== TELA DE LOGIN ====== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-trophy">🏆</div>
+      <h1 class="login-title">BOLÃO<br><span>COPA 2026</span></h1>
+      <p class="login-sub">Preencha seus palpites e dispute com amigos!</p>
+      <div class="login-field">
+        <input type="text" id="nameInput" placeholder="Seu nome" maxlength="30" autocomplete="off" />
+        <button id="enterBtn" onclick="entrarNoBolao()">Entrar no Bolão →</button>
+      </div>
+      <p class="login-hint">Os dados ficam salvos no seu navegador</p>
+    </div>
+    <div class="login-bg-deco"></div>
+  </div>
+
+  <!-- ====== APP PRINCIPAL ====== -->
+  <div id="app" class="app hidden">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <span class="header-trophy">🏆</span>
+          <div>
+            <h1 class="header-title">BOLÃO COPA 2026</h1>
+            <p class="header-sub">FIFA World Cup · USA · MX · CA</p>
+          </div>
+        </div>
+        <div class="header-user">
+          <span class="user-avatar" id="userAvatar"></span>
+          <div>
+            <p class="user-label">Participante</p>
+            <p class="user-name" id="userName"></p>
+          </div>
+          <button class="btn-sair" onclick="sair()">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-value" id="statPalpites">0</span>
+        <span class="stat-label">Palpites</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-value" id="statPontos">0</span>
+        <span class="stat-label">Pontos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-value" id="statAcertos">0</span>
+        <span class="stat-label">Acertos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-value" id="statAproveitamento">0%</span>
+        <span class="stat-label">Aproveit.</span>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TABS -->
+      <nav class="tabs">
+        <button class="tab active" data-tab="palpites" onclick="switchTab('palpites', this)">Palpites</button>
+        <button class="tab" data-tab="ranking" onclick="switchTab('ranking', this)">Ranking</button>
+        <button class="tab" data-tab="admin" onclick="switchTab('admin', this)">Admin</button>
+      </nav>
+
+      <!-- TAB: PALPITES -->
+      <div id="tab-palpites" class="tab-content active">
+        <div class="filter-bar">
+          <span class="filter-label">Filtrar por grupo:</span>
+          <div class="filter-buttons" id="filterButtons">
+            <button class="filter-btn active" onclick="filtrarGrupo('Todos', this)">Todos</button>
+          </div>
+        </div>
+        <div class="games-grid" id="gamesGrid"></div>
+      </div>
+
+      <!-- TAB: RANKING -->
+      <div id="tab-ranking" class="tab-content hidden">
+        <div class="ranking-header">
+          <h2 class="section-title">Classificação Geral</h2>
+          <p class="section-sub">Atualizada automaticamente</p>
+        </div>
+        <div class="ranking-table-wrap">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Participante</th>
+                <th>Pts</th>
+                <th>Exatos</th>
+                <th>Vencedor</th>
+                <th>Aproveit.</th>
+              </tr>
+            </thead>
+            <tbody id="rankingBody"></tbody>
+          </table>
+        </div>
+        <p class="ranking-empty hidden" id="rankingEmpty">Nenhum participante ainda. Convide seus amigos!</p>
+      </div>
+
+      <!-- TAB: ADMIN -->
+      <div id="tab-admin" class="tab-content hidden">
+        <div class="admin-login" id="adminLogin">
+          <div class="admin-icon">🔐</div>
+          <h2 class="section-title">Painel do Administrador</h2>
+          <p class="section-sub">Informe a senha para acessar</p>
+          <div class="admin-field">
+            <input type="password" id="adminPassInput" placeholder="Senha" />
+            <button onclick="acessarAdmin()">Acessar</button>
+          </div>
+          <p class="admin-error hidden" id="adminError">Senha incorreta!</p>
+        </div>
+        <div class="admin-panel hidden" id="adminPanel">
+          <div class="admin-panel-header">
+            <h2 class="section-title">⚙️ Resultados Oficiais</h2>
+            <p class="section-sub">Informe o resultado real de cada partida</p>
+          </div>
+          <div class="games-grid" id="adminGamesGrid"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>Bolão Copa do Mundo 2026 · Dados salvos localmente · 🇧🇷🇺🇸🇲🇽🇨🇦</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
